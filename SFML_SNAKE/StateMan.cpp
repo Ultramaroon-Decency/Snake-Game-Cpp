@@ -37,6 +37,8 @@ void Engine::StateMan::ProcessStateChange() {
 			m_stateStack.top()->Pause();
 		}
 		m_stateStack.push(move(m_newState));
+		m_stateStack.top()->Init();
+		m_stateStack.top()->Start();
 		m_add = false;
 	}
 }

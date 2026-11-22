@@ -3,5 +3,5 @@
     <Platform Name="x64" />
     <Platform Name="x86" />
   </Configurations>
-  <Project Path="SFML_SNAKE/SFML_SNAKE.vcxproj" />
+  <Project Path="SFML_SNAKE/SFML_SNAKE.vcxproj" Id="91c23151-0814-4f25-a9d0-a6edc6e0caa1" />
 </Solution>

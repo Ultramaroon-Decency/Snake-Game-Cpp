@@ -19,10 +19,10 @@ namespace Engine {
 		AssestMan();
 		~AssestMan();
 
-		void AddTexture(int id, const string& filePath, bool isrepeated = false);
+		void AddTexture(int id, const string& filePath, bool wantrepeated = false);
 		void AddFont(int id, const string& filePath);
 
-		const sf::Texture& GetTexture() const;
-		const sf::Font& GetFont() const;
+		const sf::Texture& GetTexture(int id) const;
+		const sf::Font& GetFont(int id) const;
 	};
 }
