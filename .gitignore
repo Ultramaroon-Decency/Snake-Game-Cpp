@@ -1,0 +1,14 @@
+.vs/
+Debug/
+Release/
+x64/
+x86/
+ipch/
+
+*.user
+*.suo
+*.VC.db
+*.pdb
+*.ilk
+*.obj
+*.exe
