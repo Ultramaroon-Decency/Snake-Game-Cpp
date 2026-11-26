@@ -167,12 +167,14 @@ $(CoreLibraryDependencies);
   <ItemGroup>
     <ClCompile Include="AssestMan.cpp" />
     <ClCompile Include="Game.cpp" />
+    <ClCompile Include="MainMenu.cpp" />
     <ClCompile Include="source.cpp" />
     <ClCompile Include="StateMan.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="AssestMan.h" />
     <ClInclude Include="Game.h" />
+    <ClInclude Include="MainMenu.h" />
     <ClInclude Include="State.hpp" />
     <ClInclude Include="StateMan.h" />
   </ItemGroup>

@@ -1,11 +1,12 @@
 #include "Game.h"
 #include <SFML/Graphics/CircleShape.hpp>
 #include<SFML/Window/Event.hpp>
+#include "MainMenu.h"
+using namespace std;
 
 Game::Game() : m_context(make_shared<Context>()) {
-	m_context->m_window->create(sf::VideoMode({ 200, 200 }), "SFML works!", sf::Style::Close);
-	//Todo:
-	//Add first state to m_states here.
+	m_context->m_window->create(sf::VideoMode({ 640, 360 }), "SFML works!", sf::Style::Close);
+    m_context->m_states->Add(make_unique<MainMenu>(m_context));
 }
 
 Game::~Game() {
@@ -29,21 +30,21 @@ void Game::Run() {
             timeSinceLastframe -= FRAMES_PER_SECOND;
 
             //Todo:
-            //m_context->m_states->ProcessStateChange();
-            //m_context->m_states->GetCurrent()->ProcessInput();
-            //m_context->m_states->GetCurrent()->Update(FRAMES_PER_SECOND);
-            //m_context->m_states->GetCurrent()->Draw();
+            m_context->m_states->ProcessStateChange();
+            m_context->m_states->GetCurrent()->ProcessInput();
+            m_context->m_states->GetCurrent()->Update(FRAMES_PER_SECOND);
+            m_context->m_states->GetCurrent()->Draw();
             
         }
 
-        while (const auto event = m_context->m_window->pollEvent())
-        {
-            if (event->is<sf::Event::Closed>())
-                m_context->m_window->close();
-        }
+        // while (const auto event = m_context->m_window->pollEvent())
+        // {
+        //     if (event->is<sf::Event::Closed>())
+        //         m_context->m_window->close();
+        // }
 
-        m_context->m_window->clear();
-        m_context->m_window->draw(shape);
-        m_context->m_window->display();
+        //m_context->m_window->clear();
+        //m_context->m_window->draw(shape);
+        //m_context->m_window->display();
     }
 }

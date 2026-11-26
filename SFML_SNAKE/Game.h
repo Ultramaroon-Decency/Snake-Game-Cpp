@@ -7,6 +7,11 @@
 
 using namespace std;
 
+enum AssestId
+{
+	MAIN_FONT = 0
+};
+
 struct Context {
 	unique_ptr<Engine::AssestMan> m_assests;
 	unique_ptr<Engine::StateMan> m_states;
