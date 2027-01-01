@@ -3,6 +3,8 @@
 #include <memory>
 #include <array>
 
+#include "Snake.h"
+
 #include <SFML/Graphics/Sprite.hpp>
 
 #include "Game.h"
@@ -15,10 +17,12 @@ private:
 	shared_ptr<Context> m_context;
 	optional<sf::Sprite> m_grass;
 	optional<sf::Sprite> m_food;
-	array<optional<sf::Sprite>, 4> m_walls;
+	array<optional<sf::Sprite> , 4> m_walls;
 
-	//Todo:
-	//Add Snake
+	sf::Vector2f m_snakeDirection;
+	sf::Time m_elapsedTime;
+
+	Snake m_snake;
 public:
 	GamePlay(std::shared_ptr<Context> &context);
 	~GamePlay();

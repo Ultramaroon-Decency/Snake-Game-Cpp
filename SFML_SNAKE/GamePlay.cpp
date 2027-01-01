@@ -1,13 +1,15 @@
 #include "GamePlay.h"
-
+#include <algorithm>
 #include <SFML/Window/Event.hpp>
+#include <stdlib.h>
+#include <time.h>
 
 using namespace std;
 
 GamePlay::GamePlay(shared_ptr<Context>& context)
-	: m_context(context)
+	: m_context(context), m_snakeDirection({16.f, 0.f}), m_elapsedTime(sf::Time::Zero)
 {
-
+	srand(static_cast<unsigned int>(time(nullptr)));
 }
 
 GamePlay::~GamePlay()
@@ -44,6 +46,7 @@ void GamePlay::Init()
 		static_cast<float>(m_context->m_window->getSize().y) / 2.f
 		});
 
+	m_snake.Init(m_context->m_assests->GetTexture(SNAKE));
 }
 void GamePlay::ProcessInput()
 {
@@ -53,11 +56,71 @@ void GamePlay::ProcessInput()
 		{
 			m_context->m_window->close();
 		}
+		else if (event->is< sf::Event::KeyPressed>())
+		{
+			sf::Vector2f newDirection = m_snakeDirection;
+			switch (event->getIf<sf::Event::KeyPressed>()->code)
+			{
+			case sf::Keyboard::Key::Up:
+				newDirection = { 0.f, -16.f };
+				break;
+
+			case sf::Keyboard::Key::Down:
+				newDirection = { 0.f, 16.f };
+				break;
+			
+			case sf::Keyboard::Key::Left:
+				newDirection = { -16.f, 0.f };
+				break;
+			
+			case sf::Keyboard::Key::Right:
+				newDirection = {16.f, 0.f};
+				break;
+
+			default:
+				break;
+			}
+			if (abs(m_snakeDirection.x) != abs(newDirection.x) || abs(m_snakeDirection.y) != abs(newDirection.y))
+			{
+				m_snakeDirection = newDirection;
+			}
+		}
 	}
 }
 void GamePlay::Update(sf::Time deltaTime)
 {
+	m_elapsedTime += deltaTime;
+	{
+		bool isOnWall = false;
 
+		for (auto& wall : m_walls)
+		{
+			if (m_snake.IsOn(*wall))
+			{
+				//Todo:
+				//Go to GameOver State
+				break;
+			}
+		}
+
+		if (m_snake.IsOn(*m_food))
+		{
+			m_snake.Grow(m_snakeDirection);
+
+			int x = 0, y = 0;
+			x = clamp<int>(rand() % m_context->m_window->getSize().x, 16, m_context->m_window->getSize().x - 2 * 16);
+			y = clamp<int>(rand() % m_context->m_window->getSize().y, 16, m_context->m_window->getSize().y - 2 * 16);
+
+			m_food->setPosition({ static_cast<float>(x), static_cast<float>(y)});
+
+		}
+		else
+		{
+			m_snake.Move(m_snakeDirection);
+		}
+
+		m_elapsedTime = sf::Time::Zero;
+	}
 }
 
 void GamePlay::Draw()
@@ -70,6 +133,7 @@ void GamePlay::Draw()
 		m_context->m_window->draw(*wall);
 	}
 	m_context->m_window->draw(*m_food);
+	m_context->m_window->draw(m_snake);
 
 	m_context->m_window->display();
 }
