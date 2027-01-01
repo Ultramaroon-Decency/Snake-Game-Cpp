@@ -3,11 +3,15 @@
 #include <SFML/Window/Event.hpp>
 #include <stdlib.h>
 #include <time.h>
+#include "GameOver.h"
+#include "PauseGame.h"
+
+#include<cassert>
 
 using namespace std;
 
 GamePlay::GamePlay(shared_ptr<Context>& context)
-	: m_context(context), m_snakeDirection({16.f, 0.f}), m_elapsedTime(sf::Time::Zero)
+	: m_context(context), m_snakeDirection({16.f, 0.f}), m_elapsedTime(sf::Time::Zero), m_score(0)
 {
 	srand(static_cast<unsigned int>(time(nullptr)));
 }
@@ -47,6 +51,8 @@ void GamePlay::Init()
 		});
 
 	m_snake.Init(m_context->m_assests->GetTexture(SNAKE));
+
+	m_scoreText.emplace(m_context->m_assests->GetFont(MAIN_FONT), "Score: " + to_string(m_score), 15);
 }
 void GamePlay::ProcessInput()
 {
@@ -77,6 +83,9 @@ void GamePlay::ProcessInput()
 				newDirection = {16.f, 0.f};
 				break;
 
+			case sf::Keyboard::Key::Escape:
+				m_context->m_states->Add(make_unique<PauseGame>(m_context));
+				break;
 			default:
 				break;
 			}
@@ -90,6 +99,7 @@ void GamePlay::ProcessInput()
 void GamePlay::Update(sf::Time deltaTime)
 {
 	m_elapsedTime += deltaTime;
+	if (m_elapsedTime.asSeconds() > 0.0001f)
 	{
 		bool isOnWall = false;
 
@@ -97,8 +107,7 @@ void GamePlay::Update(sf::Time deltaTime)
 		{
 			if (m_snake.IsOn(*wall))
 			{
-				//Todo:
-				//Go to GameOver State
+				m_context->m_states->Add(make_unique<GameOver>(m_context), true);
 				break;
 			}
 		}
@@ -112,11 +121,16 @@ void GamePlay::Update(sf::Time deltaTime)
 			y = clamp<int>(rand() % m_context->m_window->getSize().y, 16, m_context->m_window->getSize().y - 2 * 16);
 
 			m_food->setPosition({ static_cast<float>(x), static_cast<float>(y)});
-
+			m_score += 1;
+			m_scoreText->setString("Score: " + to_string(m_score));
 		}
 		else
 		{
 			m_snake.Move(m_snakeDirection);
+		}
+		if (m_snake.isSelfIntersecting())
+		{
+			m_context->m_states->Add(make_unique<GameOver>(m_context), true);
 		}
 
 		m_elapsedTime = sf::Time::Zero;
@@ -125,6 +139,19 @@ void GamePlay::Update(sf::Time deltaTime)
 
 void GamePlay::Draw()
 {
+	assert(m_context);
+	assert(m_context->m_window);
+
+	assert(m_grass.has_value());
+
+	for (const auto& wall : m_walls)
+	{
+		assert(wall.has_value());
+	}
+
+	assert(m_food.has_value());
+	assert(m_scoreText.has_value());
+
 	m_context->m_window->clear();
 	m_context->m_window->draw(*m_grass);
 
@@ -134,6 +161,7 @@ void GamePlay::Draw()
 	}
 	m_context->m_window->draw(*m_food);
 	m_context->m_window->draw(m_snake);
+	m_context->m_window->draw(*m_scoreText);
 
 	m_context->m_window->display();
 }

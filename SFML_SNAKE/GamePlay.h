@@ -6,6 +6,8 @@
 #include "Snake.h"
 
 #include <SFML/Graphics/Sprite.hpp>
+#include <SFML/Graphics/Text.hpp>
+
 
 #include "Game.h"
 
@@ -21,6 +23,9 @@ private:
 
 	sf::Vector2f m_snakeDirection;
 	sf::Time m_elapsedTime;
+
+	std::optional<sf::Text> m_scoreText;
+	int m_score;
 
 	Snake m_snake;
 public:

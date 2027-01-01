@@ -5,7 +5,7 @@
 using namespace std;
 
 Game::Game() : m_context(make_shared<Context>()) {
-	m_context->m_window->create(sf::VideoMode({ 640, 360 }), "SFML works!", sf::Style::Close);
+	m_context->m_window->create(sf::VideoMode({ 640, 352 }), "Snake Game!", sf::Style::Close);
     m_context->m_states->Add(make_unique<MainMenu>(m_context));
 }
 
@@ -14,7 +14,7 @@ Game::~Game() {
 }
 
 void Game::Run() {
-    sf::CircleShape shape(100.f);
+    sf::CircleShape shape(100.f);                                
     shape.setFillColor(sf::Color::Green);
 
     sf::Clock clock;

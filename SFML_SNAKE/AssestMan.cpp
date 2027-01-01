@@ -8,6 +8,9 @@ Engine::AssestMan::~AssestMan() {
 }
 
 void Engine::AssestMan::AddTexture(int id, const string& filePath, bool wantrepeated) {
+	if (m_textures.find(id) != m_textures.end())
+		return;
+
 	auto texture = make_unique<sf::Texture>();
 
 	if (texture->loadFromFile(filePath))
@@ -17,6 +20,9 @@ void Engine::AssestMan::AddTexture(int id, const string& filePath, bool wantrepe
 	}
 }
 void Engine::AssestMan::AddFont(int id, const string& filePath) {
+	if (m_font.find(id) != m_font.end())
+		return;
+
 	auto font = make_unique<sf::Font>();
 
 	if (font->openFromFile(filePath)) {

@@ -47,7 +47,22 @@ void Snake::Grow(const sf::Vector2f& direction)
 	m_head = m_body.emplace(next(m_head), texture);
 	m_head->setPosition(position);
 }
+bool Snake::isSelfIntersecting() const
+{
+	bool flag = false;
 
+	for (auto piece = m_body.begin(); piece != m_body.end(); ++piece)
+	{
+		if (m_head != piece)
+		{
+			flag = IsOn(*piece);
+
+			if (flag) break;
+		}
+	}
+
+	return flag;
+}
 void Snake::draw(sf::RenderTarget& target, sf::RenderStates states) const
 {
 	for (auto& piece : m_body)

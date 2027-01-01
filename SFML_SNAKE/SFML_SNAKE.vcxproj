@@ -167,8 +167,10 @@ $(CoreLibraryDependencies);
   <ItemGroup>
     <ClCompile Include="AssestMan.cpp" />
     <ClCompile Include="Game.cpp" />
+    <ClCompile Include="GameOver.cpp" />
     <ClCompile Include="GamePlay.cpp" />
     <ClCompile Include="MainMenu.cpp" />
+    <ClCompile Include="PauseGame.cpp" />
     <ClCompile Include="Snake.cpp" />
     <ClCompile Include="source.cpp" />
     <ClCompile Include="StateMan.cpp" />
@@ -176,8 +178,10 @@ $(CoreLibraryDependencies);
   <ItemGroup>
     <ClInclude Include="AssestMan.h" />
     <ClInclude Include="Game.h" />
+    <ClInclude Include="GameOver.h" />
     <ClInclude Include="GamePlay.h" />
     <ClInclude Include="MainMenu.h" />
+    <ClInclude Include="PauseGame.h" />
     <ClInclude Include="Snake.h" />
     <ClInclude Include="State.hpp" />
     <ClInclude Include="StateMan.h" />
