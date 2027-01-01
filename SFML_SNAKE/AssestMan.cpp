@@ -12,6 +12,7 @@ void Engine::AssestMan::AddTexture(int id, const string& filePath, bool wantrepe
 
 	if (texture->loadFromFile(filePath))
 	{
+		texture->setRepeated(wantrepeated);
 		m_textures[id] = move(texture);
 	}
 }

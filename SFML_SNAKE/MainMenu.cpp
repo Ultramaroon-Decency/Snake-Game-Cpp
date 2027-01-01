@@ -1,6 +1,7 @@
 #include "MainMenu.h"
 using namespace std;
 #include <SFML/Window/Event.hpp>
+#include "GamePlay.h"
 
 MainMenu::MainMenu(shared_ptr<Context>& context)
 	:m_context(context),
@@ -45,7 +46,7 @@ void MainMenu::ProcessInput()
 				}
 				break;
 			}
-			case sf::Keyboard::Key::Escape:
+			case sf::Keyboard::Key::Enter:
 			{
 				m_isPlayButtonPressed = false;
 				m_isExitButtonPressed = false;
@@ -56,6 +57,7 @@ void MainMenu::ProcessInput()
 				else {
 					m_isExitButtonPressed = true;
 				}
+				break;
 			}
 			}
 		}
@@ -100,8 +102,7 @@ void MainMenu::Update(sf::Time deltaTime) {
 		m_playButton->setFillColor(sf::Color::White);
 	}
 	if (m_isPlayButtonPressed) {
-		//Todo:
-		//Go to Play State
+		m_context->m_states->Add(make_unique<GamePlay> (m_context), true);
 	}
 	else if (m_isExitButtonPressed) {
 		m_context->m_window->close();
